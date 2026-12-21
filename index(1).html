@@ -1,0 +1,690 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101c29"><title>ПБ-15 | Код тревоги</title><style>
+:root{color-scheme:dark;--bg:#101c29;--panel:#1a2938;--line:#354759;--accent:#f5a54a;--muted:#b0c3d3;--green:#8be0b4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#283849,transparent 50%),var(--bg);color:#f3f6fa;font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:690px;margin:auto;padding:20px 16px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:26px;font-size:12px;letter-spacing:.08em;color:var(--muted)}.logo{font-weight:900;color:var(--accent)}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,28px);margin:12px 0;box-shadow:0 10px 30px #0002}h1{font-size:clamp(36px,9vw,54px);line-height:1.04;margin:12px 0 18px;letter-spacing:-.055em}h2{font-size:clamp(22px,5vw,30px);line-height:1.2;margin:8px 0 16px}h3{margin:10px 0}p{margin:10px 0}small,.muted{color:var(--muted)}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pill{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;border:1px solid var(--line);background:#243648;color:white;border-radius:12px;padding:14px 15px;min-height:48px;font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:#18202a;border:0;width:100%;margin-top:14px;font-weight:850}button.option{width:100%;text-align:left;margin:5px 0;display:flex;align-items:center;gap:12px;font-weight:500;overflow-wrap:anywhere}button.option.selected{border-color:var(--accent);background:#4c3c2b}button.option.good{border-color:var(--green)}.tag{flex:0 0 26px;border:1px solid #73889b;border-radius:7px;text-align:center;font-weight:800;color:var(--muted)}.selected .tag{color:var(--accent);border-color:var(--accent)}input{display:block;width:100%;padding:14px;border:1px solid #607386;border-radius:12px;background:#101c29;color:white;margin:7px 0 16px;font-size:16px}label{font-weight:650}.progress{height:9px;background:#354759;border-radius:20px;overflow:hidden;margin:10px 0 8px}.progress div{height:100%;background:var(--accent);transition:width .2s}.feedback{border-left:4px solid var(--accent);background:#101c29;padding:13px;border-radius:8px;margin:16px 0}.feedback.ok{border-color:var(--green)}.correct{color:var(--green)}.error{color:#ffb2a4}.score{font-size:58px;line-height:1.1;font-weight:900;color:var(--accent);letter-spacing:-.04em}.stage{display:flex;gap:12px;align-items:center;margin:14px 0}.stage b{color:var(--accent);font-variant-numeric:tabular-nums}.stage div{flex:1}.stage small{display:block}.tablewrap{overflow:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#283c4f}td{background:#152331}.mini{font-size:13px;line-height:1.4}.metric{font-size:24px;font-weight:850}.notice{margin-top:14px;color:var(--muted);font-size:13px}a{color:var(--accent)}button.secondary{width:100%;margin-top:8px}.skill{padding:9px 0;border-bottom:1px solid var(--line)}:focus-visible{outline:3px solid #f5a54a;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}.grade{background:#101c29;border:1px solid #54687a;border-radius:20px;text-align:center;padding:20px 12px;color:var(--accent);margin:20px 0}.grade span{display:block;font-size:12px;letter-spacing:.14em;font-weight:800}.grade strong{display:block;font-size:clamp(80px,23vw,124px);line-height:1.08;font-weight:900}.result-metrics{gap:6px;justify-content:space-between;text-align:center}.result-metrics small{display:block;font-size:12px}.result-metrics .metric{font-size:clamp(19px,5vw,25px)}.option{min-height:54px}.option>span:last-child{min-width:0;flex:1}.tablewrap{max-width:100%;overscroll-behavior-x:contain}td,th{overflow-wrap:anywhere}main{padding-bottom:max(42px,env(safe-area-inset-bottom))}h2{overflow-wrap:anywhere}button.primary{min-height:54px}.pill{max-width:100%;overflow-wrap:anywhere}@media(max-width:420px){main{padding-top:14px;padding-left:12px;padding-right:12px}.card{padding:16px;border-radius:16px}header{font-size:10px;letter-spacing:.03em;margin-bottom:24px}h2{font-size:22px}td,th{padding:6px;font-size:13px}.option{padding:12px 10px}.row{gap:6px}}
+</style></head><body><main><header><span class="logo">NIT / LEARNING LAB</span><span id="net">ПБ-15 · ИНФОРМАТИКА</span></header><div style="text-align:right;margin-top:-20px;margin-bottom:14px"><button id="restart" style="min-height:36px;padding:6px 11px;font-size:12px" hidden>Новое занятие</button></div><div id="app"></div></main><script>
+const DATA={
+  "stages": [
+    [
+      "01",
+      "Разведка данных",
+      "Научитесь замечать дефекты в цифровом журнале."
+    ],
+    [
+      "02",
+      "Логика и алгоритмы",
+      "Проверьте условия и последовательность действий."
+    ],
+    [
+      "03",
+      "Табличный контроль",
+      "Найдите и исправьте ошибки в формулах."
+    ],
+    [
+      "04",
+      "Диспетчер данных",
+      "Соберите достоверную картину по учебным записям."
+    ],
+    [
+      "05",
+      "Итоговый аудит",
+      "Примените навыки в новом сценарии."
+    ]
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "single",
+      "skill": "Типы данных",
+      "prompt": "В электронном журнале объект имеет код 0017. При импорте Excel показывает 17. Как сохранить код без потери ведущих нулей?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Хранить код как текст"
+        },
+        {
+          "id": "b",
+          "label": "Округлить до целого"
+        },
+        {
+          "id": "c",
+          "label": "Применить процентный формат"
+        },
+        {
+          "id": "d",
+          "label": "Разделить код на 100"
+        }
+      ],
+      "answer": "a",
+      "why": "Код — идентификатор, а не величина. Текстовый формат сохраняет ведущие нули.",
+      "table": null,
+      "stage": 0,
+      "points": 5
+    },
+    {
+      "id": "Q02",
+      "type": "multi",
+      "skill": "Качество данных",
+      "prompt": "Какие строки требуют исправления перед подсчётом объектов? Выберите все подходящие.",
+      "options": [
+        {
+          "id": "a",
+          "label": "К-01: статус «Проверено»"
+        },
+        {
+          "id": "b",
+          "label": "К-02: статус отсутствует"
+        },
+        {
+          "id": "c",
+          "label": "К-03: статус «Проверено»"
+        },
+        {
+          "id": "d",
+          "label": "К-03: статус «Не проверено», вторая запись с тем же кодом"
+        },
+        {
+          "id": "e",
+          "label": "К-04: статус «Проверено»"
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "why": "Пропуск статуса и конфликт записей по одному идентификатору требуют уточнения. Одну запись нельзя просто удалить без проверки.",
+      "table": null,
+      "stage": 0,
+      "points": 5
+    },
+    {
+      "id": "Q03",
+      "type": "single",
+      "skill": "Типы данных",
+      "prompt": "В столбце количества стоит «12 шт.» как текст. Сумма игнорирует эту ячейку. Как правильно организовать таблицу?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Сделать шрифт жирным"
+        },
+        {
+          "id": "b",
+          "label": "Оставить число 12, единицу указать в заголовке"
+        },
+        {
+          "id": "c",
+          "label": "Добавить пробел перед числом"
+        },
+        {
+          "id": "d",
+          "label": "Объединить ячейки"
+        }
+      ],
+      "answer": "b",
+      "why": "Числовые значения должны быть числами; единица измерения может быть в заголовке.",
+      "table": null,
+      "stage": 0,
+      "points": 5
+    },
+    {
+      "id": "Q04",
+      "type": "single",
+      "skill": "Валидация",
+      "prompt": "Для учебного журнала допустимы статусы «Готово», «Не готово», «Неизвестно». Как уменьшить число опечаток?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Вводить всё заглавными"
+        },
+        {
+          "id": "b",
+          "label": "Скрыть столбец"
+        },
+        {
+          "id": "c",
+          "label": "Настроить раскрывающийся список допустимых значений"
+        },
+        {
+          "id": "d",
+          "label": "Запретить сортировку"
+        }
+      ],
+      "answer": "c",
+      "why": "Проверка данных ограничивает ввод заданным перечнем.",
+      "table": null,
+      "stage": 0,
+      "points": 5
+    },
+    {
+      "id": "Q05",
+      "type": "order",
+      "skill": "Алгоритмы",
+      "prompt": "Восстановите алгоритм обработки новой учебной записи. Нажимайте пункты по порядку.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Проверить обязательные поля и код"
+        },
+        {
+          "id": "b",
+          "label": "Получить исходную запись"
+        },
+        {
+          "id": "c",
+          "label": "Сохранить проверенную запись"
+        },
+        {
+          "id": "d",
+          "label": "Сформировать обновлённую сводку"
+        }
+      ],
+      "answer": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ],
+      "why": "Сначала получаем данные, проверяем, затем сохраняем и строим сводку.",
+      "table": null,
+      "stage": 1,
+      "points": 5
+    },
+    {
+      "id": "Q06",
+      "type": "single",
+      "skill": "Логические условия",
+      "prompt": "Запись считается полной, если заполнены И код, И статус. Код заполнен, статус пуст. Каков результат?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Полная"
+        },
+        {
+          "id": "b",
+          "label": "Неполная"
+        },
+        {
+          "id": "c",
+          "label": "Невозможно проверить условие"
+        },
+        {
+          "id": "d",
+          "label": "Полная, если код числовой"
+        }
+      ],
+      "answer": "b",
+      "why": "Операция И истинна только когда истинны оба условия.",
+      "table": null,
+      "stage": 1,
+      "points": 5
+    },
+    {
+      "id": "Q07",
+      "type": "multi",
+      "skill": "Логические условия",
+      "prompt": "Система показывает «Нужна проверка», если статус неизвестен ИЛИ отсутствует дата. Какие записи попадут в выборку?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Статус неизвестен, дата есть"
+        },
+        {
+          "id": "b",
+          "label": "Статус готово, даты нет"
+        },
+        {
+          "id": "c",
+          "label": "Статус готово, дата есть"
+        },
+        {
+          "id": "d",
+          "label": "Статус неизвестен, даты нет"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "why": "Для ИЛИ достаточно выполнения хотя бы одного условия.",
+      "table": null,
+      "stage": 1,
+      "points": 5
+    },
+    {
+      "id": "Q08",
+      "type": "single",
+      "skill": "Граничные случаи",
+      "prompt": "В учебном тренажёре запись помечается, если число ошибок строго больше 3. При 3 ошибках программа ставит метку. В чём дефект?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Использовано условие >=3 вместо >3"
+        },
+        {
+          "id": "b",
+          "label": "Использовано условие >3"
+        },
+        {
+          "id": "c",
+          "label": "Число 3 является текстом всегда"
+        },
+        {
+          "id": "d",
+          "label": "Ошибка в заголовке"
+        }
+      ],
+      "answer": "a",
+      "why": "При строгом сравнении 3 > 3 ложно. Условие >=3 включает границу.",
+      "table": null,
+      "stage": 1,
+      "points": 5
+    },
+    {
+      "id": "Q09",
+      "type": "single",
+      "skill": "Формулы",
+      "prompt": "В C2:C5 хранятся количества записей. Какая формула суммирует все четыре ячейки?",
+      "options": [
+        {
+          "id": "a",
+          "label": "=СУММ(C2:C4)"
+        },
+        {
+          "id": "b",
+          "label": "=СУММ(C2:C5)"
+        },
+        {
+          "id": "c",
+          "label": "=СРЗНАЧ(C2:C5)"
+        },
+        {
+          "id": "d",
+          "label": "=C2+C5"
+        }
+      ],
+      "answer": "b",
+      "why": "Диапазон должен включать все строки от C2 до C5.",
+      "table": null,
+      "stage": 2,
+      "points": 5
+    },
+    {
+      "id": "Q10",
+      "type": "number",
+      "skill": "Вычисления",
+      "prompt": "Посчитайте правильный итог по таблице. Введите только число.",
+      "options": [],
+      "answer": 18,
+      "why": "4 + 6 + 3 + 5 = 18.",
+      "table": [
+        [
+          "Сектор",
+          "Записей"
+        ],
+        [
+          "А",
+          4
+        ],
+        [
+          "Б",
+          6
+        ],
+        [
+          "В",
+          3
+        ],
+        [
+          "Г",
+          5
+        ]
+      ],
+      "stage": 2,
+      "points": 5
+    },
+    {
+      "id": "Q11",
+      "type": "single",
+      "skill": "Относительные ссылки",
+      "prompt": "В D2 стоит =B2-C2. Её копируют в D3. Какой должна стать формула?",
+      "options": [
+        {
+          "id": "a",
+          "label": "=B2-C2"
+        },
+        {
+          "id": "b",
+          "label": "=B3-C2"
+        },
+        {
+          "id": "c",
+          "label": "=B3-C3"
+        },
+        {
+          "id": "d",
+          "label": "=$B$2-$C$2"
+        }
+      ],
+      "answer": "c",
+      "why": "При копировании вниз относительные ссылки сдвигаются на одну строку.",
+      "table": null,
+      "stage": 2,
+      "points": 5
+    },
+    {
+      "id": "Q12",
+      "type": "single",
+      "skill": "Абсолютные ссылки",
+      "prompt": "В F1 задан единый учебный коэффициент. Формула в D2 умножает C2 на F1. Что записать, чтобы при копировании вниз коэффициент не смещался?",
+      "options": [
+        {
+          "id": "a",
+          "label": "=C2*F1"
+        },
+        {
+          "id": "b",
+          "label": "=$C$2*F1"
+        },
+        {
+          "id": "c",
+          "label": "=C2*F2"
+        },
+        {
+          "id": "d",
+          "label": "=C2*$F$1"
+        }
+      ],
+      "answer": "d",
+      "why": "Абсолютная ссылка $F$1 фиксирует адрес коэффициента.",
+      "table": null,
+      "stage": 2,
+      "points": 5
+    },
+    {
+      "id": "Q13",
+      "type": "multi",
+      "skill": "Фильтры",
+      "prompt": "Нужно показать только записи со статусом «Не готово». Какие коды останутся после фильтра?",
+      "options": [
+        {
+          "id": "a",
+          "label": "А-01"
+        },
+        {
+          "id": "b",
+          "label": "А-02"
+        },
+        {
+          "id": "c",
+          "label": "А-03"
+        },
+        {
+          "id": "d",
+          "label": "А-04"
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "why": "Фильтр оставляет строки, соответствующие выбранному статусу.",
+      "table": [
+        [
+          "Код",
+          "Статус"
+        ],
+        [
+          "А-01",
+          "Готово"
+        ],
+        [
+          "А-02",
+          "Не готово"
+        ],
+        [
+          "А-03",
+          "Неизвестно"
+        ],
+        [
+          "А-04",
+          "Не готово"
+        ]
+      ],
+      "stage": 3,
+      "points": 5
+    },
+    {
+      "id": "Q14",
+      "type": "order",
+      "skill": "Сортировка",
+      "prompt": "Расположите учебные заявки по возрастанию количества замечаний. При равенстве — по коду.",
+      "options": [
+        {
+          "id": "a",
+          "label": "К-04 — 5"
+        },
+        {
+          "id": "b",
+          "label": "К-01 — 2"
+        },
+        {
+          "id": "c",
+          "label": "К-03 — 0"
+        },
+        {
+          "id": "d",
+          "label": "К-02 — 2"
+        }
+      ],
+      "answer": [
+        "c",
+        "b",
+        "d",
+        "a"
+      ],
+      "why": "Сначала 0, затем 2 (К-01 перед К-02), потом 5.",
+      "table": null,
+      "stage": 3,
+      "points": 5
+    },
+    {
+      "id": "Q15",
+      "type": "number",
+      "skill": "Проценты",
+      "prompt": "Из 20 записей проверены 15. Какой процент записей проверен? Введите число без знака %.",
+      "options": [],
+      "answer": 75,
+      "why": "15 / 20 × 100 = 75%.",
+      "table": null,
+      "stage": 3,
+      "points": 5
+    },
+    {
+      "id": "Q16",
+      "type": "single",
+      "skill": "Визуализация",
+      "prompt": "Нужно сравнить количество учебных замечаний в четырёх секторах. Какой вариант наиболее нагляден?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Столбчатая диаграмма"
+        },
+        {
+          "id": "b",
+          "label": "Сплошной текст без чисел"
+        },
+        {
+          "id": "c",
+          "label": "Случайная картинка"
+        },
+        {
+          "id": "d",
+          "label": "Линейная диаграмма по выдуманным датам"
+        }
+      ],
+      "answer": "a",
+      "why": "Столбчатая диаграмма подходит для сравнения величин отдельных категорий.",
+      "table": null,
+      "stage": 3,
+      "points": 5
+    },
+    {
+      "id": "Q17",
+      "type": "single",
+      "skill": "Аудит данных",
+      "prompt": "Две записи имеют одинаковый код, но разные даты и статусы. Неизвестно, какая актуальна. Что сделать?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Удалить обе записи"
+        },
+        {
+          "id": "b",
+          "label": "Оставить первую без проверки"
+        },
+        {
+          "id": "c",
+          "label": "Сверить с первичным источником и зафиксировать исправление"
+        },
+        {
+          "id": "d",
+          "label": "Изменить код случайно"
+        }
+      ],
+      "answer": "c",
+      "why": "Противоречие нельзя устранить догадкой: нужен первичный источник и фиксация изменения.",
+      "table": null,
+      "stage": 4,
+      "points": 5
+    },
+    {
+      "id": "Q18",
+      "type": "multi",
+      "skill": "Аудит формул",
+      "prompt": "В отчёте ожидается сумма всех четырёх строк. Формула =СУММ(B2:B4). Какие выводы верны?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Последняя строка B5 не включена"
+        },
+        {
+          "id": "b",
+          "label": "Нужно расширить диапазон до B5"
+        },
+        {
+          "id": "c",
+          "label": "Среднее всегда заменяет сумму"
+        },
+        {
+          "id": "d",
+          "label": "После исправления стоит проверить результат вручную"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "why": "Формула пропускает B5. После исправления проверка на известном примере подтверждает результат.",
+      "table": [
+        [
+          "Строка",
+          "B — количество"
+        ],
+        [
+          "2",
+          7
+        ],
+        [
+          "3",
+          4
+        ],
+        [
+          "4",
+          2
+        ],
+        [
+          "5",
+          6
+        ]
+      ],
+      "stage": 4,
+      "points": 5
+    },
+    {
+      "id": "Q19",
+      "type": "number",
+      "skill": "Контроль вычислений",
+      "prompt": "После исправления диапазона B2:B5 из предыдущего задания какой итог должен получиться?",
+      "options": [],
+      "answer": 19,
+      "why": "7 + 4 + 2 + 6 = 19.",
+      "table": [
+        [
+          "Строка",
+          "B — количество"
+        ],
+        [
+          "2",
+          7
+        ],
+        [
+          "3",
+          4
+        ],
+        [
+          "4",
+          2
+        ],
+        [
+          "5",
+          6
+        ]
+      ],
+      "stage": 4,
+      "points": 5
+    },
+    {
+      "id": "Q20",
+      "type": "order",
+      "skill": "Контроль алгоритма",
+      "prompt": "Восстановите порядок итогового аудита перед передачей учебного отчёта.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Сверить результат с контрольным примером"
+        },
+        {
+          "id": "b",
+          "label": "Передать проверенный отчёт"
+        },
+        {
+          "id": "c",
+          "label": "Найти противоречия и ошибки"
+        },
+        {
+          "id": "d",
+          "label": "Внести обоснованные исправления"
+        }
+      ],
+      "answer": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
+      "why": "Найти дефект, исправить, проверить результат и только после этого передать отчёт.",
+      "table": null,
+      "stage": 4,
+      "points": 5
+    }
+  ]
+}; const Q=DATA.questions, S=DATA.stages;const key='nit-pb15-web-20261221-v1';let state=null,selection=[];const app=document.querySelector('#app');const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}};const uid=()=>globalThis.crypto?.randomUUID?.()||('s'+Date.now()+'-'+Math.random().toString(36).slice(2));const mark=n=>n>=90?5:n>=76?4:n>=61?3:2;const eq=(q,a)=>q.type==='multi'?Array.isArray(a)&&a.slice().sort().join(',')===q.answer.slice().sort().join(','):q.type==='order'?Array.isArray(a)&&a.join(',')===q.answer.join(','):q.type==='number'?String(a).trim()!==''&&Number(String(a).replace(',','.'))===q.answer:a===q.answer;const total=()=>Object.entries(state?.answers||{}).reduce((n,[id,a])=>n+(eq(Q.find(q=>q.id===id),a.first)?5:0),0);function read(){try{const s=JSON.parse(localStorage.getItem(key));if(s?.id&&s.answers&&s.index>=0&&s.index<=Q.length)return s}catch(e){}return null}state=read();
+function table(q){return q.table?'<div class="tablewrap"><table>'+q.table.map((r,i)=>'<tr>'+r.map(v=>`<${i?'td':'th'}>${esc(v)}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table></div>':''}
+function shuffle(q){let a=q.options.slice(),seed=0;for(const c of state.id+q.id)seed=(Math.imul(seed,31)+c.charCodeAt(0))>>>0;for(let i=a.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function intro(){app.innerHTML=`<section class="card"><span class="eyebrow">Миссия 01 / ПБ-15</span><h1>Код<br>тревоги<span style="color:var(--accent)">.</span></h1><p>Вы — специалист по цифровому контролю. В учебном журнале пожарной безопасности появились ошибки: неверные данные, сбои логики и формул. Ваша задача — найти их до формирования отчёта.</p><p class="muted mini">Учебная симуляция по информатике, не инструкция по пожарной безопасности. 20 заданий · 5 этапов · 100 баллов.</p><form id="login"><label for="name">Фамилия и имя</label><input id="name" maxlength="80" required minlength="3" autocomplete="off" placeholder="Введите фамилию и имя"><p class="notice">Вводимые данные и ответы остаются в этом браузере. В конце покажите преподавателю экран с оценкой.</p><button class="primary" type="submit">Начать миссию</button></form></section><div class="card"><span class="eyebrow">Маршрут</span>${S.map(s=>`<div class="stage"><b>${s[0]}</b><div>${s[1]}<small>${s[2]}</small></div></div>`).join('')}</div><p class="mini muted">Первая попытка оценивается. После ошибки можно исправить ответ; балл первой попытки не изменится. Скорость не влияет на оценку.</p>`;document.querySelector('#login').onsubmit=e=>{e.preventDefault();const name=document.querySelector('#name').value.trim();if(name.length<3){document.querySelector('#name').focus();return}state={id:uid(),name,index:0,answers:{},startedAt:new Date().toISOString(),finishedAt:null};save();render();window.scrollTo(0,0)}}
+function answerText(q,a){if(q.type==='number')return String(a);let ids=Array.isArray(a)?a:[a];return ids.map(id=>q.options.find(o=>o.id===id)?.label||id).join(q.type==='order'?' → ':', ')}
+function render(){document.querySelector('#restart').hidden=!state;if(!state){intro();return}if(state.index>=Q.length){finish();return}const q=Q[state.index],a=state.answers[q.id],stage=S[q.stage];if(a)selection=[];let opts=shuffle(q);const complete=a&&a.finalized, wrong=a&&!eq(q,a.first);let controls=q.type==='number'?`<label for="num">Числовой ответ</label><input id="num" inputmode="decimal" placeholder="Введите число" ${complete?'disabled':''}>`:opts.map(o=>`<button class="option" type="button" data-id="${o.id}" ${complete?'disabled':''}><span class="tag">${q.type==='order'?'–':q.type==='multi'?'□':'○'}</span><span>${esc(o.label)}</span></button>`).join('');let feedback=a?`<div class="feedback ${eq(q,a.first)?'ok':''}"><b class="${eq(q,a.first)?'correct':'error'}">${eq(q,a.first)?'Верно · +5 баллов':'Первая попытка: 0 баллов'}</b><p class="mini">Ваш ответ: ${esc(answerText(q,a.first))}</p>${complete?`<p>${esc(q.why)}</p><p class="mini">Верное решение: ${esc(answerText(q,q.answer))}</p>${a.correction!==undefined?`<p class="mini">Исправление: ${eq(q,a.correction)?'верно':'пока неверно'}</p>`:''}`:'<p class="mini">Попробуйте ещё раз: найдите, где нарушена логика. Можно пропустить исправление и посмотреть разбор.</p>'}</div>`:'';app.innerHTML=`<div class="row"><span class="pill">${esc(state.name)}</span><span class="pill">${total()} / 100</span></div><div class="progress" role="progressbar" aria-valuenow="${state.index}" aria-valuemax="20"><div style="width:${state.index/20*100}%"></div></div><div class="row mini muted"><span>Задание ${state.index+1} из 20</span><span>Этап ${q.stage+1}/5</span></div><section class="card"><span class="eyebrow">${stage[1]} / ${q.skill}</span><h2>${esc(q.prompt)}</h2>${table(q)}${complete?'':`<p class="mini muted">${q.type==='order'?'Нажимайте в нужном порядке. Повторное нажатие отменяет выбор.':q.type==='multi'?'Можно выбрать несколько вариантов.':q.type==='number'?'Введите число.':'Выберите один вариант.'}</p>${controls}${q.type==='order'?'<button id="clear" class="secondary">Сбросить порядок</button>':''}`}<div id="feedback">${feedback}</div>${complete?'<button class="primary" id="next">'+(state.index===19?'Завершить миссию':'Следующее задание')+'</button>':`<button class="primary" id="check" disabled>${wrong?'Проверить исправление':'Проверить ответ'}</button>${wrong?'<button class="secondary" id="skip">Показать разбор без исправления</button>':''}`}</section><p class="notice">Прогресс сохраняется в этом браузере после каждого ответа. Возвращайтесь к этой же странице.</p>`;if(complete){document.querySelector('#next').onclick=()=>{state.index++;if(state.index===Q.length)state.finishedAt=new Date().toISOString();selection=[];save();render();window.scrollTo(0,0)};return}const check=document.querySelector('#check');function update(){document.querySelectorAll('.option').forEach(b=>{const i=selection.indexOf(b.dataset.id);b.classList.toggle('selected',i>=0);b.querySelector('.tag').textContent=q.type==='order'?(i<0?'–':i+1):q.type==='multi'?(i<0?'□':'✓'):(i<0?'○':'●');b.setAttribute('aria-pressed',i>=0)});check.disabled=q.type==='order'?selection.length!==q.options.length:q.type==='number'?!(document.querySelector('#num').value.trim()&&Number.isFinite(Number(document.querySelector('#num').value.replace(',','.')))):!selection.length}
+app.querySelectorAll('.option').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(q.type==='single')selection=[id];else if(selection.includes(id))selection=selection.filter(x=>x!==id);else selection.push(id);update()});if(q.type==='number')document.querySelector('#num').oninput=update;if(q.type==='order')document.querySelector('#clear').onclick=()=>{selection=[];update()};check.onclick=()=>{const val=q.type==='number'?document.querySelector('#num').value.trim():q.type==='single'?selection[0]:selection.slice();if(a){a.correction=val;a.finalized=true;a.correctedAt=new Date().toISOString()}else{state.answers[q.id]={first:val,at:new Date().toISOString(),finalized:eq(q,val)}}selection=[];save();render();document.querySelector("#feedback")?.scrollIntoView({block:"nearest"})};if(wrong)document.querySelector('#skip').onclick=()=>{a.finalized=true;save();render();document.querySelector("#feedback")?.scrollIntoView({block:"nearest"})};update()}
+function finish(){let t=total(),corrected=Q.filter(q=>state.answers[q.id]?.correction!==undefined&&eq(q,state.answers[q.id].correction)).length;app.innerHTML=`<section class="card result"><span class="eyebrow">Миссия завершена · ПБ-15</span><h2>${esc(state.name)}</h2><div class="grade" aria-label="Итоговая оценка ${mark(t)}"><span>ИТОГОВАЯ ОЦЕНКА</span><strong>${mark(t)}</strong></div><div class="row result-metrics"><div><b class="metric">${t}/100</b><small>Баллы</small></div><div><b class="metric">20/20</b><small>Заданий</small></div><div><b class="metric">${corrected}</b><small>Исправлено</small></div></div><p class="feedback ok"><b>Покажите этот экран преподавателю.</b><br><span class="mini">Можно сделать скриншот результата. Оценка сохраняется в этом браузере.</span></p><p class="mini muted">${esc(new Date(state.finishedAt||Date.now()).toLocaleString('ru-RU'))} · Информатика</p></section><div class="card"><h3>Разбор по этапам</h3>${S.map((s,i)=>{let n=Q.filter(q=>q.stage===i&&eq(q,state.answers[q.id]?.first)).length;return `<div class="skill"><div class="row"><span>${s[1]}</span><b>${n*5}/20</b></div><div class="progress"><div style="width:${n*25}%"></div></div></div>`}).join('')}</div><p class="mini muted">Оценка: 0–60% — 2; 61–75% — 3; 76–89% — 4; 90–100% — 5.</p>`}
+document.querySelector('#restart').onclick=()=>{if(confirm('Начать новое занятие? Локальный прогресс этого телефона будет удалён. Сначала покажите итоговую оценку преподавателю.')){state=null;selection=[];try{localStorage.removeItem(key)}catch(e){}document.querySelector('#net').textContent='ПБ-15 · ИНФОРМАТИКА';render()}};render();
+</script></body></html>
